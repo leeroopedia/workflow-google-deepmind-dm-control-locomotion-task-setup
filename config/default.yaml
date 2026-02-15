@@ -1,0 +1,59 @@
+# Default configuration for locomotion task setup
+# Override any setting via CLI flags or by copying this file.
+
+# --- Walker ---
+walker:
+  # Options: cmu_humanoid, rat, ant, jumping_ball
+  type: cmu_humanoid
+  # Optional observable overrides (e.g., enable egocentric camera)
+  observable_options: {}
+
+# --- Arena ---
+arena:
+  # Options: floor, gaps_corridor, walls_corridor, bowl
+  type: floor
+  # Floor settings
+  floor:
+    size: [8, 8]
+    reflectance: 0.2
+  # GapsCorridor settings
+  gaps_corridor:
+    corridor_width: 4
+    corridor_length: 40
+    platform_length: 1.0
+    gap_length: 2.5
+  # WallsCorridor settings
+  walls_corridor:
+    corridor_width: 4
+    corridor_length: 40
+    wall_gap: 3.0
+    wall_width: 1.5
+    wall_height: 3.0
+  # Bowl settings
+  bowl:
+    size: [10, 10]
+
+# --- Task ---
+task:
+  # Options: run_through_corridor, go_to_target, escape
+  type: go_to_target
+  # RunThroughCorridor settings
+  run_through_corridor:
+    target_velocity: 3.0
+    contact_termination: true
+    terminate_at_height: -0.5
+  # GoToTarget settings
+  go_to_target:
+    moving_target: false
+    distance_tolerance: 1.0
+    target_relative: false
+  # Escape settings
+  escape: {}
+
+# --- Environment ---
+environment:
+  time_limit: 30
+  physics_timestep: 0.005
+  control_timestep: 0.03
+  random_seed: 42
+  strip_singleton_obs_buffer_dim: true
